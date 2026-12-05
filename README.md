@@ -1,112 +1,63 @@
-# Mariën Website-intake
+# Mariën Website-intake — GitHub Pages
 
-Interne digitale intakeapplicatie voor **Mariën Sanitair en Centrale Verwarming**, ontwikkeld voor De Prins Design.
+Deze branch bevat de volledig lokale variant zonder automatische mailing. De branch main blijft bestemd voor de bestaande beveiligde Cloudflare-versie.
 
-## Wat is inbegrepen?
+## Functionaliteit
 
-- Alle 2.009 originele vragen, 36 hoofdstukken, 163 onderdelen (waaronder 66 technische fiches).
-- Eén vraag per scherm, zoekfunctie, uitklapbare inhoudsopgave, basisroute, verwerkingsmatrix en hoofdstukcontrole.
-- De 66 eerste fichevragen gebruiken de vijf antwoordmogelijkheden uit het bronbestand. "Niet aangeboden" sluit de overige vragen van die fiche automatisch uit. Eerder ingevoerde antwoorden blijven lokaal bewaard indien de keuze later verandert.
-- De overige open, vaak samengestelde vragen behouden vrije tekst, met statussen N.v.t., Nog te bevestigen, Intern en Overgeslagen. Er worden geen fictieve antwoordopties of bedrijfsclaims toegevoegd.
-- IndexedDB met een onmiddellijke lokale kopie in localStorage. Antwoorden, laatste vraag, verzendstatus en uitgaande wachtrij worden op dit browserprofiel bewaard.
-- Formspree-verzending per afgerond hoofdstuk, met een samenvatting, expliciete afronding, versienummer en unieke inzendings-ID.
-- Offline invullen na de eerste succesvolle installatie van de service worker. Klaargezette inzendingen worden bij terugkeer online opnieuw verwerkt wanneer de applicatie open is.
-- TXT-export, JSON-reservekopie, herstel van antwoorden en expliciete lokale gegevenswissing.
-- Responsive ontwerp op basis van het originele Mariën-stijlblad. De M-markering is een tijdelijke tekst-/vectorweergave, niet het officiële beeldlogo. Acumin Pro is niet meegeleverd; de systeemfont-fallback blijft actief tot gelicentieerde webfonts zijn toegevoegd.
+- Alle 2.009 originele vragen, 36 hoofdstukken en 66 conditionele fiches.
+- Eén vraag per scherm, inhoudsopgave, zoekfunctie, basisroute, status en voortgang.
+- Lokale browseropslag (IndexedDB en localStorage) met een eigen opslagnaam voor deze variant en URL-pad.
+- Per hoofdstuk: controle, TXT-download, delen via het systeemdeelmenu, download-/deelstatus. Gedeeltelijk ingevulde hoofdstukken kunnen ook worden geëxporteerd.
+- Eén gecombineerd TXT-bestand voor de volledige intake, JSON-reservekopie, import en lokaal wissen.
+- Geen externe formulierdiensten, e-mailtoestemming, automatische verzending, verzendwachtrij, serverdatabase of externe scripts.
+- Offline gebruik na een succesvolle eerste online installatie van de service worker.
 
-## Starten zonder buildproces
+## Gebruik op de smartphone
 
-1. Open de private GitHub-repository.
-2. Kies **Code → Download ZIP** en pak het ZIP-bestand uit, of clone de repository via GitHub Desktop.
-3. Open de projectmap in een terminal met Python 3 geïnstalleerd.
-4. Start de lokale testserver:
+1. Open de uiteindelijke HTTPS-site in Safari of Chrome.
+2. Start de intake en vul vragen in. Antwoorden worden lokaal bewaard.
+3. Na het laatste vraagstuk van een hoofdstuk verschijnt het controlescherm. U kunt ook rechtstreeks via het hoofdstuk op Controle drukken.
+4. Tik op Download antwoorden (.txt). Controleer Downloads/Bestanden op het toestel. De app kan alleen registreren dat de download is gestart, niet dat de browser het bestand werkelijk heeft opgeslagen.
+5. Tik desgewenst op Delen via toestel om een TXT-bestand via het systeemdeelmenu te delen. De beschikbare apps (bijvoorbeeld WhatsApp) zijn afhankelijk van uw toestel. Indien het delen van bestanden niet wordt ondersteund, download eerst en deel vervolgens het bestand vanuit Bestanden.
+6. Ga verder naar het volgende hoofdstuk. Bij gewijzigde antwoorden wordt de eerdere exportstatus als verouderd gemarkeerd; download of deel dan opnieuw.
+7. Maak regelmatig een JSON-reservekopie via Antwoorden & reservekopie.
 
-```sh
-python -m http.server 8080
-```
+De deelbare TXT-bestanden bevatten vraagnummer, originele vraag, status en niet-interne antwoordtekst. Interne tekst en automatisch uitgesloten antwoorden worden niet mee opgenomen als antwoord. De JSON-reservekopie behoudt ook interne antwoorden. Bewaar deze veilig. De app verstuurt niets automatisch; bij handmatig delen beslist de gebruiker zelf welke andere app de gegevens ontvangt. Een voltooide deelactie is geen bevestiging van ontvangst door de ontvanger.
 
-Op Windows kan ook `py -m http.server 8080` worden gebruikt.
+De antwoorden zijn gekoppeld aan de browser en het webadres. Cloudflare en GitHub Pages zijn verschillende locaties: exporteer een JSON-reservekopie vanuit de oude app en importeer die in de nieuwe app om bestaande antwoorden over te nemen. Browsergegevens wissen kan antwoorden verwijderen. Een nieuw toestel vereist import van een reservekopie.
 
-5. Open **http://localhost:8080** in een browser.
+## Publiceren via GitHub Pages
 
-Open index.html niet rechtstreeks via file://: de app laadt de bronvragenlijst via fetch en de service worker vereist een veilige context. Voor gebruik op een mobiel toestel buiten een lokale testomgeving is HTTPS-webhosting aanbevolen.
+De broncode is voorbereid, maar er is nog geen Pages-deployment geactiveerd. De originele repository is privé gebleven.
 
-## Publiceren
+GitHub Free biedt Pages voor openbare repositories. GitHub Pro/Team en bepaalde Enterprise-abonnementen ondersteunen ook Pages vanuit een privé-repository, maar een privé-repository garandeert geen privéwebsite. Maak de originele repository niet openbaar als de Cloudflare-versie privé moet blijven: repository-zichtbaarheid geldt voor alle branches en de geschiedenis.
 
-**Aanbevolen voor deze private intake: Cloudflare Workers + Access.** Zie [de specifieke Cloudflare-handleiding](CLOUDFLARE.md) voor de gratis hosting en toegangsbeveiliging. De Wrangler-configuratie, build en fail-closed Worker zijn toegevoegd; live activering gebeurt in jouw Cloudflare-account.
+**Gratis variant:** maak zelf een afzonderlijke openbare publicatierepository. Download uitsluitend de github-pages-branch als ZIP via het private GitHub-project, pak uit en upload de volgende bestanden/mappen naar de nieuwe repository, zonder .git-geschiedenis:
 
-Plaats index.html, assets/, data/, manifest.webmanifest, service-worker.js en .nojekyll samen in dezelfde webroot of submap. Er is geen buildstap of server-side applicatieruntime vereist.
+- index.html
+- assets/
+- data/Marien_Mastervragenlijst.html
+- manifest.webmanifest
+- service-worker.js
+- robots.txt
+- .nojekyll
 
-**Beveiliging:** de repository blijft privé. Publiceer de intake bij voorkeur op HTTPS-hosting met toegangsbeveiliging als de vragenlijst vertrouwelijk is. Noindex is geen toegangscontrole. Publiceer nooit exports met antwoorden. GitHub Pages vereist voor privé-repositories een geschikt betaald GitHub-plan en een Pages-site kan alsnog publiek toegankelijk zijn. Wijzig de zichtbaarheid van de repository niet zonder toestemming.
+Voeg nooit antwoordexports toe. Kies in de nieuwe repository Settings → Pages → Build and deployment → Deploy from a branch → main → / (root) → Save. Schakel Enforce HTTPS in indien beschikbaar. De URL verschijnt na een succesvolle deployment.
 
-Op iOS: open de HTTPS-site in Safari → Deel → Zet op beginscherm. Op Android: open de HTTPS-site in Chrome → menu → Toevoegen aan startscherm / Installeren. De precieze opties hangen af van browser en toestel. Test eerst de offline cache.
+**Betaalde variant met geschikte GitHub-licentie:** gebruik de bestaande private repository, Settings → Pages → Deploy from a branch → github-pages → / (root) → Save. Dit maakt de gepubliceerde site op zichzelf niet privé.
 
-## Formspree instellen en controleren
+De applicatie gebruikt relatieve assetpaden en ondersteunt zowel een project-subpad als een root-site. Er is geen buildproces nodig. Deel de uiteindelijke URL alleen rechtstreeks met bevoegde personen. Een publieke site heeft geen echte toegangscontrole; iedereen die de URL of openbare repository vindt, kan de lege vragenlijst en broncode lezen. Lokaal opgeslagen antwoorden staan niet in GitHub.
 
-De app gebruikt endpoint **https://formspree.io/f/xaejwgbr**, in assets/app.js. Er is geen geheime API-sleutel of Gmail-wachtwoord in de broncode.
+## Beperkte vindbaarheid
 
-Controleer in het Formspree-dashboard dat het formulier is geactiveerd, dat **tobydeprins@gmail.com** het bevestigde ontvangstadres is en dat e-mailnotificaties actief zijn. Het ontvangstadres wordt door Formspree ingesteld, niet door de HTML-app afgedwongen. De app verstuurt het onderwerp in het veld subject; als het dashboard een vaste onderwerpregel afdwingt, pas die instelling aan. Indien domeinbeperking wordt gebruikt, voeg het gekozen HTTPS-domein toe.
+Beide HTML-bestanden bevatten noindex,nofollow. Er is geen sitemap toegevoegd en geen publieke link naar een live website geplaatst. robots.txt laat crawlen toe: anders zouden zoekmachines de noindex-instructie niet kunnen lezen. Een robots.txt werkt volgens de standaard alleen aan de root van een host, dus bij een projectsite onder een repository-subpad is het meegeleverde bestand niet automatisch de geldige host-brede robots.txt. Noindex blijft van toepassing wanneer zoekmachines de HTML ophalen. Dit is geen privacy- of toegangsbeveiliging.
 
-Test met één niet-vertrouwelijk, duidelijk als TEST aangeduid antwoord in hoofdstuk 01. Bevestig het afronden van het gedeeltelijke hoofdstuk, controleer de status in de app, de Formspree-inzending én de inbox. Wis na deze test de lokale testintake en begin opnieuw. Dit verbruikt één gratis inzending. De productietest is nog niet uitgevoerd.
+De HTML-app heeft een Content Security Policy met uitsluitend same-origin netwerkverbindingen. Een handmatig gekozen externe deelapp valt niet onder die browserpolicy. Offline bestanden en browseropslag blijven lokaal aanwezig. Gebruik vertrouwde toestellen.
 
-Formspree Free heeft volgens de documentatie op 5 december 2026 een limiet van 50 inzendingen per maand. Eén volledig traject met 36 hoofdstukken kost 36 inzendingen (één per daadwerkelijk afgerond en verzonden hoofdstuk); er blijven 14 inzendingen over voor tests of gewijzigde versies. Afgesloten hoofdstukken zonder toepasselijke antwoorden kunnen worden overgeslagen en worden niet automatisch leeg verstuurd. Bestandsuploads worden niet via Formspree Free meegestuurd: geef in de tekst een referentie naar veilig gedeeld beeldmateriaal.
+## Testen
 
-## Opslag, privacy en verzendgedrag
+Start lokaal vanuit de uitgepakte projectmap: python -m http.server 8080. Open http://localhost:8080. Voor Node.js 20+ zonder dependencies: node tests/check.mjs.
 
-- Bij afronding bevestigt de invuller het versturen. Open of overgeslagen vragen kunnen bewust in een gedeeltelijke inzending worden opgenomen.
-- De status **Verzending geaccepteerd** betekent dat Formspree de aanvraag accepteerde; dit is geen garantie dat Gmail de mail al heeft afgeleverd.
-- Bij een onzekere uitkomst (timeout, verbindingsverlies, serverfout, onderbroken verzending) wordt niet blind opnieuw verstuurd. Controleer eerst de inbox of het Formspree-dashboard. Identieke geaccepteerde snapshots worden niet opnieuw verstuurd. Dubbele aflevering kan niet absoluut worden uitgesloten bij client-only verzending; de inzendings-ID helpt bij controle.
-- Bij gewijzigde antwoorden vervalt een nog niet verstuurde oudere wachtrijversie. De gebruiker verwijdert die versie en rondt het hoofdstuk opnieuw af.
-- Intern gemarkeerde antwoordtekst wordt niet in de verzendpayload opgenomen. Wel wordt het vraagnummer en de status Intern meegestuurd. Reeds verzonden gegevens kunnen niet worden teruggeroepen.
-- Het JSON-reservebestand bevat de antwoorden en laatste vraag, niet de verzendgeschiedenis of uitgaande wachtrij. Bij herstel op een nieuw toestel kan dezelfde inhoud opnieuw verzonden worden; controleer eerder ontvangen e-mails.
-- Gebruik bij voorkeur één browser/tabblad. De browseropslag is niet versleuteld door de app. Browsergegevens wissen, privémodus, opslagquota, andere browserprofielen of een nieuw domein kunnen de lokale intake ontoegankelijk maken. Maak regelmatig een reservekopie.
-- Alle exports bevatten ook lokale interne antwoorden: bewaar ze veilig. Deel geen wachtwoorden of onnodige persoonsgegevens.
-- Bij het wissen van de lokale intake blijven eerder ontvangen e-mails en Formspree-inzendingen bestaan.
+23 gesimuleerde controles zijn uitgevoerd op de GitHub-bestanden, inclusief controle dat de vragen exact overeenkomen met de oorspronkelijke main-branch, lokale opslag, conditionele logica, interne antwoorden, downloads, deelstatus en geen externe verzendlogica. Het testscript accepteert optioneel het pad naar een origineel bronbestand voor de exacte vergelijking. Echte mobiele downloads, het native deelmenu, offline installatie en live Pages-publicatie moeten nog handmatig worden getest.
 
-## Projectstructuur
-
-```text
-index.html
-manifest.webmanifest
-service-worker.js
-.nojekyll
-assets/
-  app.js
-  icon.svg
-  css/
-    main-marien-typografie-1.css
-    fonts.css
-    intake.css
-data/
-  Marien_Mastervragenlijst.html
-tests/
-  check.mjs
-README.md
-```
-
-Het volledige HTML-bronbestand wordt ingelezen met DOMParser. De oorspronkelijke scripts worden niet uitgevoerd. De app controleert bij het starten het aantal hoofdstukken, vragen, unieke ID's en de 66 conditionele fiches. Wanneer de vragenlijst later wijzigt, moeten deze integriteitsverwachtingen in assets/app.js en tests/check.mjs mee worden aangepast. Behoud bestaande vraag-ID's om oude antwoorden te behouden.
-
-## Tests
-
-Met Node.js 20 of hoger, zonder npm-installatie:
-
-```sh
-node tests/check.mjs
-```
-
-De 18 controles testen JavaScript-syntaxis, integriteit van de bron, conditionele uitsluiting en herstel, vertrouwelijkheid in het verzendbericht, uitgestelde rendering van de inhoudsopgave, een offline wachtrij, het juiste endpoint, gesimuleerde succesvolle verzending, bescherming tegen duplicaten, versies, verouderde wachtrij, HTTP 429 en een onzekere netwerkuitkomst. De tests simuleren browser- en netwerkomgeving en verzenden geen echte e-mail.
-
-Handmatige eindacceptatie vóór productie:
-
-1. Open op iPhone/Safari en Android/Chrome. Controleer smalle schermen, toetsenbord, rotatie, bereikbaarheid van de knoppen en alle navigatie.
-2. Vul een antwoord in, herlaad de pagina en sluit/heropen de browser. Controleer dat antwoord en laatst geopende vraag aanwezig blijven.
-3. Open hoofdstuk 31 en kies Niet aangeboden op de eerste fichevraag. Controleer uitsluiting en herstel wanneer de keuze wijzigt.
-4. Test vrije navigatie, zoeken, overgeslagen vragen, reservekopie en herstel.
-5. Test de offline cache na de eerste succesvolle online opening; sluit en heropen de app offline. Rond een testhoofdstuk offline af en controleer de wachtrij.
-6. Ga online; controleer Formspree en de ontvangersinbox. Markeer een niet-vertrouwelijke testtekst als Intern en verifieer dat de waarde niet in de mail verschijnt.
-7. Test een gewijzigde hoofdstukversie. Controleer dat een identieke versie niet opnieuw wordt aangeboden en een gewijzigde versie wel.
-8. Test PWA-installatie, fontweergave, officieel logo en toegankelijkheid op de beoogde toestellen.
-
-## Onderhoud
-
-Pas de vragen alleen aan in data/Marien_Mastervragenlijst.html, met stabiele vraag-ID's. Pas intakecomponenten in assets/css/intake.css aan en behoud het originele merksysteem. Voeg uitsluitend gelicentieerde webfontbestanden toe. Vervang de tijdelijke markering door het officiële logo wanneer beschikbaar. Bij belangrijke releases wijzig de cacheversie in service-worker.js en test een update van een bestaande installatie.
+De bestaande huisstijl en het tijdelijke M-logo zijn behouden. Acumin Pro-webfonts zijn nog niet meegeleverd; de systeemfont-fallback blijft beschikbaar.
