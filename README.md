@@ -33,6 +33,8 @@ Open index.html niet rechtstreeks via file://: de app laadt de bronvragenlijst v
 
 ## Publiceren
 
+**Aanbevolen voor deze private intake: Cloudflare Workers + Access.** Zie [de specifieke Cloudflare-handleiding](CLOUDFLARE.md) voor de gratis hosting en toegangsbeveiliging. De Wrangler-configuratie, build en fail-closed Worker zijn toegevoegd; live activering gebeurt in jouw Cloudflare-account.
+
 Plaats index.html, assets/, data/, manifest.webmanifest, service-worker.js en .nojekyll samen in dezelfde webroot of submap. Er is geen buildstap of server-side applicatieruntime vereist.
 
 **Beveiliging:** de repository blijft privé. Publiceer de intake bij voorkeur op HTTPS-hosting met toegangsbeveiliging als de vragenlijst vertrouwelijk is. Noindex is geen toegangscontrole. Publiceer nooit exports met antwoorden. GitHub Pages vereist voor privé-repositories een geschikt betaald GitHub-plan en een Pages-site kan alsnog publiek toegankelijk zijn. Wijzig de zichtbaarheid van de repository niet zonder toestemming.
