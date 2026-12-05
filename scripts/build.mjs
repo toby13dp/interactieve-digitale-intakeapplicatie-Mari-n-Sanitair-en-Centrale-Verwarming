@@ -1,6 +1,6 @@
 import { cp, mkdir, rm, stat } from "node:fs/promises";
 import { resolve, dirname } from "node:path";
-const files = ["index.html","manifest.webmanifest","service-worker.js","assets","data/Marien_Mastervragenlijst.html"];
+const files = ["index.html","manifest.webmanifest","service-worker.js","assets/app.js","assets/icon.svg","assets/css","data/Marien_Mastervragenlijst.html"];
 const dist = resolve("dist");
 await rm(dist, { recursive:true, force:true });
 await mkdir(dist, { recursive:true });
