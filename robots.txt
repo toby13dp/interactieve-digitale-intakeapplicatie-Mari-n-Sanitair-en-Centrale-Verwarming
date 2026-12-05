@@ -1,0 +1,4 @@
+# De HTML-pagina's bevatten noindex,nofollow.
+# Sta crawlen toe zodat zoekmachines die instructie kunnen lezen.
+User-agent: *
+Disallow:
